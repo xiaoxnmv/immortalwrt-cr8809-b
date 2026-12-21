@@ -1,0 +1,26 @@
+#!/bin/sh
+uci set luci.languages=internal
+uci set luci.languages.zh_cn='¼òÌåÖÐÎÄ'
+uci set luci.main.lang=zh_cn
+uci commit luci
+uci set system.@system[0].hostname=kipfel-vpn
+uci set system.led_system=led
+uci set system.led_system.name=System
+uci set system.led_system.sysfs='blue:system'
+uci set system.led_system.trigger=default-on
+uci set system.led_wan=led
+uci set system.led_wan.name=WAN
+uci set system.led_wan.sysfs='blue:internet'
+uci set system.led_wan.trigger=netdev
+uci set system.led_wan.dev=wan
+uci set system.led_wan.mode='link tx rx'
+uci -q delete system.led_wan.port_mask
+uci commit system
+# Preserve supplied credentials; never create an open wireless AP on a clean flash.
+for iface in $(uci show wireless | sed -n 's/^wireless\.\([^.=]*\)=wifi-iface$/\1/p'); do
+ uci set wireless.$iface.ssid=kipfel-vpn
+ key=$(uci -q get wireless.$iface.key)
+ [ -n "$key" ] || uci set wireless.$iface.disabled=1
+done
+uci commit wireless
+exit 0

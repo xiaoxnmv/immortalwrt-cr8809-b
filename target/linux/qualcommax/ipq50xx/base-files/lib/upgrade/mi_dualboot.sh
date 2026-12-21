@@ -1,5 +1,21 @@
 . /lib/functions.sh
 
+# Local CR8809-B merged-layout prototype. Opt-in only after RAM validation.
+# Return 0: verified merged layout; 1: opted in but invalid; 2: not opted in.
+cr881x_merged_layout() {
+	[ -f /etc/cr881x-merged-layout ] || return 2
+	[ "$(cat /etc/cr881x-merged-layout)" = "cr8809-b-rootfs-116m-v1" ] || return 1
+	[ "$(board_name)" = "xiaomi,cr881x" ] || return 1
+	awk '
+		$4 == "\"rootfs_1\"" || $4 == "\"overlay\"" { bad=1 }
+		$4 == "\"rootfs\"" && $2 == "07400000" && $3 == "00020000" {
+			if ($1 != "mtd15:") bad=1
+			count++
+		}
+		END { exit !(count == 1 && !bad) }
+	' /proc/mtd
+}
+
 mi_dualboot_check_image() {
 	local ret=0
 
@@ -13,6 +29,13 @@ mi_dualboot_check_image() {
 		v "Unable to determine UBIPART: ubi.mtd=${mtd}"
 		ret=1
 	fi
+
+	local merged_status=0
+	cr881x_merged_layout || merged_status=$?
+	case "$merged_status" in
+		0) return "$ret" ;;
+		1) v "Refusing unverified CR881x merged layout"; return 1 ;;
+	esac
 
 	if ! fw_printenv >/dev/null; then
 		v "Fail to read U-Boot env"
@@ -86,6 +109,18 @@ mi_dualboot_prepare_userdata() (
 )
 
 mi_dualboot_do_upgrade() {
+	local merged_status=0
+	cr881x_merged_layout || merged_status=$?
+	case "$merged_status" in
+		0)
+			CI_UBIPART="rootfs"
+			CI_KERNPART="kernel"
+			CI_SKIP_KERNEL_MTD=1
+			nand_do_upgrade "$1"
+			return $?
+			;;
+		1) v "Refusing unverified CR881x merged layout"; return 1 ;;
+	esac
 	mkdir -p /var/lock
 	fw_printenv >/dev/null || return 1
 
