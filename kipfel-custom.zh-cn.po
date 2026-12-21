@@ -1,0 +1,769 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "10 seconds"
+msgstr "10 秒"
+
+msgid "2.4 GHz: channels 1 / 6 / 11 at 20 MHz, where permitted."
+msgstr "2.4 GHz：在当地允许的情况下，使用 1／6／11 信道和 20 MHz 频宽。"
+
+msgid "30 seconds"
+msgstr "30 秒"
+
+msgid "5 seconds"
+msgstr "5 秒"
+
+msgid "60 seconds"
+msgstr "60 秒"
+
+msgid ""
+"A display label only; it does not change the client hostname or DHCP "
+"address. Save for review, then use LuCI Save & Apply when ready."
+msgstr "此处仅设置显示名称，不会更改客户端主机名或 DHCP 地址。保存并检查后，点击“保存并应用”。"
+
+msgid ""
+"A quiet or unsupported scan is not proof of an interference-free channel."
+msgstr "扫描没有结果或不受支持，并不代表信道没有干扰。"
+
+msgid "AP clients"
+msgstr "无线接入点客户端"
+
+msgid "Actions for"
+msgstr "操作对象"
+
+msgid "Active ECM flows; zero can be normal when idle."
+msgstr "当前由 ECM 加速的连接数；空闲时为零属于正常现象。"
+
+msgid "All sources"
+msgstr "所有数据源"
+
+msgid "Assignment"
+msgstr "分配情况"
+
+msgid "Buffer size (KiB)"
+msgstr "缓冲区大小（KiB）"
+
+msgid "Build"
+msgstr "构建版本"
+
+msgid "Busy airtime"
+msgstr "信道占用时间"
+
+msgid ""
+"Busy airtime includes your own traffic. RSSI labels are approximate. Channel"
+" changes stay in Network → Wireless; client/mesh links can follow their "
+"peer’s channel."
+msgstr "信道占用时间包含本机流量。信号强度标签仅供参考。请在“网络 → 无线”中更改信道；客户端或 Mesh 链路可能跟随对端信道。"
+
+msgid "CPU data unavailable"
+msgstr "CPU 数据不可用"
+
+msgid "CPU usage"
+msgstr "CPU 使用率"
+
+msgid "Channel / width"
+msgstr "信道／频宽"
+
+msgid "Channel overlap"
+msgstr "信道重叠"
+
+msgid "Checking"
+msgstr "检查中"
+
+msgid ""
+"Choose a radio and scan to draw the channel graph and estimate a lower-"
+"overlap channel."
+msgstr "选择无线设备并扫描，以绘制信道图并估算重叠较少的信道。"
+
+msgid "Clock"
+msgstr "时钟"
+
+msgid "Collected samples"
+msgstr "已采集样本"
+
+msgid "Collected samples; pauses and unavailable readings are omitted."
+msgstr "已采集的样本；不包含暂停期间和无法读取的数据。"
+
+msgid "Collecting device information…"
+msgstr "正在收集设备信息…"
+
+msgid "Collecting devices…"
+msgstr "正在收集设备…"
+
+msgid "Collecting initial snapshot…"
+msgstr "正在采集初始快照…"
+
+msgid "Collecting network status…"
+msgstr "正在收集网络状态…"
+
+msgid "Compressed memory"
+msgstr "压缩内存"
+
+msgid "Configure in WAN Mode"
+msgstr "前往 WAN 模式中配置"
+
+msgid "Configured"
+msgstr "已配置"
+
+msgid "Configuring"
+msgstr "正在配置"
+
+msgid "Conflict"
+msgstr "冲突"
+
+msgid "Conflicting untagged assignments"
+msgstr "未标记 VLAN 分配冲突"
+
+msgid "Connection"
+msgstr "连接"
+
+msgid "Connection unknown"
+msgstr "连接状态未知"
+
+msgid "Copied."
+msgstr "已复制。"
+
+msgid "Copy MAC "
+msgstr "复制 MAC 地址"
+
+msgid "Copy MAC address"
+msgstr "复制 MAC 地址"
+
+msgid "Copy addresses"
+msgstr "复制地址"
+
+msgid "Copy device details"
+msgstr "复制设备详情"
+
+msgid "Core count unavailable"
+msgstr "核心数量不可用"
+
+msgid ""
+"Could not confirm the saved change. Review pending changes before trying "
+"again."
+msgstr "无法确认修改是否保存。请先检查待应用的更改，再重试。"
+
+msgid "Cron log level"
+msgstr "计划任务日志级别"
+
+msgid "Current"
+msgstr "当前"
+
+msgid "Current occupied band"
+msgstr "当前占用频段"
+
+msgid "DFS / radar checks may be required."
+msgstr "可能需要进行 DFS／雷达检测。"
+
+msgid "DHCP ignored"
+msgstr "已禁用 DHCP"
+
+msgid "DHCP leases"
+msgstr "DHCP 租约"
+
+msgid "DHCP mapping"
+msgstr "DHCP 映射"
+
+msgid "DHCP settings"
+msgstr "DHCP 设置"
+
+msgid "Dashboard"
+msgstr "仪表盘"
+
+msgid "Device data unavailable"
+msgstr "设备数据不可用"
+
+msgid "Device details"
+msgstr "设备详情"
+
+msgid "Device information unavailable."
+msgstr "设备信息不可用。"
+
+msgid "Device refresh interval"
+msgstr "设备刷新间隔"
+
+msgid "Device source"
+msgstr "设备数据源"
+
+msgid "Disk"
+msgstr "磁盘"
+
+msgid ""
+"Download a public prefix database to this browser. Device MAC addresses are "
+"never sent to a vendor lookup service."
+msgstr "将公开的厂商前缀数据库下载到浏览器。设备 MAC 地址不会发送给厂商查询服务。"
+
+msgid "Downstream connection unknown"
+msgstr "下游连接状态未知"
+
+msgid "Edit friendly name"
+msgstr "编辑显示名称"
+
+msgid "Edit name"
+msgstr "编辑名称"
+
+msgid "Expired"
+msgstr "已过期"
+
+msgid "File cache"
+msgstr "文件缓存"
+
+msgid "Firmware"
+msgstr "固件"
+
+msgid "Friendly name"
+msgstr "显示名称"
+
+msgid "Full timezone name"
+msgstr "完整时区名称"
+
+msgid "Hidden SSID"
+msgstr "隐藏的无线网络名称"
+
+msgid "IPv4 leases"
+msgstr "IPv4 租约"
+
+msgid "IPv6 leases"
+msgstr "IPv6 租约"
+
+msgid "Interface data unavailable"
+msgstr "接口数据不可用"
+
+msgid "Invalid radio response"
+msgstr "无线设备响应无效"
+
+msgid "Invalid scan response"
+msgstr "扫描响应无效"
+
+msgid "Kernel log level"
+msgstr "内核日志级别"
+
+msgid "Last forwarding snapshot"
+msgstr "最近的转发快照"
+
+msgid "Last status read: "
+msgstr "最近状态读取时间："
+
+msgid "Learned MAC"
+msgstr "已学习的 MAC 地址"
+
+msgid "Learned MACs"
+msgstr "已学习的 MAC 地址"
+
+msgid "Lease remaining"
+msgstr "租约剩余时间"
+
+msgid "Leases are not a count of online clients."
+msgstr "租约数量不等于在线客户端数量。"
+
+msgid "Link up"
+msgstr "链路已连接"
+
+msgid "Linux RAM"
+msgstr "Linux 可用内存"
+
+msgid "Loading vendor database in this browser…"
+msgstr "正在浏览器中加载厂商数据库…"
+
+msgid "Local Wi-Fi"
+msgstr "本地无线网络"
+
+msgid "Local Wi-Fi · cached"
+msgstr "本地无线网络（缓存）"
+
+msgid "Local networks"
+msgstr "本地网络"
+
+msgid "Log file"
+msgstr "日志文件"
+
+msgid "Look up vendor"
+msgstr "查询厂商"
+
+msgid "Look up visible"
+msgstr "查询可见设备"
+
+msgid "Looking up vendor…"
+msgstr "正在查询厂商…"
+
+msgid "Lowest estimated overlap"
+msgstr "预计重叠最少"
+
+msgid "Matches the current channel."
+msgstr "与当前信道一致。"
+
+msgid "Max speed unavailable"
+msgstr "最高速率不可用"
+
+msgid "Memory data unavailable"
+msgstr "内存数据不可用"
+
+msgid "NSS flows"
+msgstr "NSS 加速连接"
+
+msgid "NTP client"
+msgstr "NTP 客户端"
+
+msgid "NTP server"
+msgstr "NTP 服务器"
+
+msgid "Name, MAC, vendor, IP or port"
+msgstr "名称、MAC、厂商、IP 或端口"
+
+msgid ""
+"Nearby network signal strength and channel overlap. The table below provides"
+" exact observations."
+msgstr "附近无线网络的信号强度和信道重叠情况。下表提供具体扫描结果。"
+
+msgid "Nearby networks"
+msgstr "附近无线网络"
+
+msgid "Neighbour"
+msgstr "邻居设备"
+
+msgid "Neighbours"
+msgstr "邻居设备"
+
+msgid "Network activity"
+msgstr "网络活动"
+
+msgid "Network status"
+msgstr "网络状态"
+
+msgid "Next"
+msgstr "下一页"
+
+msgid "No ARP"
+msgstr "无 ARP 记录"
+
+msgid "No WAN configured"
+msgstr "尚未配置 WAN"
+
+msgid ""
+"No active network interfaces. Configured channel values do not describe an "
+"operating radio."
+msgstr "没有运行中的网络接口。配置中的信道值不代表无线设备正在使用的信道。"
+
+msgid "No interfaces configured"
+msgstr "尚未配置接口"
+
+msgid "No link"
+msgstr "链路未连接"
+
+msgid "No matching devices."
+msgstr "没有匹配的设备。"
+
+msgid "No networks"
+msgstr "没有网络"
+
+msgid "No port status available"
+msgstr "端口状态不可用"
+
+msgid "No radio status available"
+msgstr "无线设备状态不可用"
+
+msgid "No radios reported"
+msgstr "未检测到无线设备"
+
+msgid "No rows"
+msgstr "没有记录"
+
+msgid "No suggestion: permitted channel data is unavailable for this width."
+msgstr "无法提供建议：此频宽下的允许信道数据不可用。"
+
+msgid "No usable networks returned"
+msgstr "未返回可用网络"
+
+msgid "Not operating"
+msgstr "未运行"
+
+msgid "On-demand snapshots; no automatic scans"
+msgstr "按需读取快照，不自动扫描"
+
+msgid "Other"
+msgstr "其他"
+
+msgid ""
+"Passive DHCP, neighbour, forwarding and local Wi-Fi snapshots. “Seen via” "
+"identifies a router port, not a downstream device’s connection type. A lease"
+" or learned MAC does not prove a device is online."
+msgstr ""
+"被动读取 DHCP、邻居表、转发表和本地无线网络快照。“发现端口”指路由器端口，不代表下游设备的连接方式。租约或已学习的 MAC 地址不能证明设备在线。"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Permanent"
+msgstr "永久"
+
+msgid "Physical socket"
+msgstr "物理网口"
+
+msgid "Platform"
+msgstr "平台"
+
+msgid "Ports & Wi-Fi"
+msgstr "网口与无线网络"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "Private / locally administered"
+msgstr "私有／本地管理地址"
+
+msgid "Processor"
+msgstr "处理器"
+
+msgid "RAM usage"
+msgstr "内存使用率"
+
+msgid "Radio"
+msgstr "无线设备"
+
+msgid "Radio data unavailable. Last-read values may be stale. "
+msgstr "无线设备数据不可用。上次读取的数据可能已过期。"
+
+msgid "Radio details unavailable"
+msgstr "无线设备详情不可用"
+
+msgid "Radio for channel scan"
+msgstr "用于信道扫描的无线设备"
+
+msgid "Radio status and the wireless space around this router."
+msgstr "本路由器的无线设备状态及周边无线环境。"
+
+msgid "Radio up"
+msgstr "无线设备已启动"
+
+msgid "Read-only access. Scanning requires write permission."
+msgstr "只有读取权限。扫描需要写入权限。"
+
+msgid "Reading radios…"
+msgstr "正在读取无线设备…"
+
+msgid "Reading…"
+msgstr "正在读取…"
+
+msgid "Recent CPU busy samples"
+msgstr "近期 CPU 占用采样"
+
+msgid "Recent WAN download and upload samples"
+msgstr "近期 WAN 下载和上传采样"
+
+msgid ""
+"Recent used RAM and file cache, stacked from 0 to 100% of Linux RAM. "
+"Unfilled space is free RAM."
+msgstr "近期已用内存与文件缓存，占 Linux 可用内存的百分比。空白区域为剩余内存。"
+
+msgid "Recently reachable"
+msgstr "近期可达"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Refresh interval"
+msgstr "刷新间隔"
+
+msgid "Refresh status"
+msgstr "刷新状态"
+
+msgid "Refreshing…"
+msgstr "正在刷新…"
+
+msgid "Registered prefix owner; this may differ from the device brand."
+msgstr "已登记的地址前缀持有者，可能与设备品牌不同。"
+
+msgid "Remote server"
+msgstr "远程服务器"
+
+msgid "Remove name for review"
+msgstr "暂存名称删除"
+
+msgid "Reported"
+msgstr "设备报告值"
+
+msgid ""
+"Reserve an IPv4 address in OpenWrt DHCP. Saving stages the change; use LuCI "
+"Save & Apply after reviewing pending changes."
+msgstr "在 OpenWrt DHCP 中保留一个 IPv4 地址。保存后请检查待应用的更改，再点击“保存并应用”。"
+
+msgid "Resume"
+msgstr "继续"
+
+msgid "Retry lookup"
+msgstr "重新查询"
+
+msgid "Retry vendor lookup"
+msgstr "重新查询厂商"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "Save for review"
+msgstr "暂存并检查"
+
+msgid "Saved name"
+msgstr "已保存名称"
+
+msgid "Saved name · not observed"
+msgstr "已保存名称（尚未发现设备）"
+
+msgid "Saved names"
+msgstr "已保存名称"
+
+msgid "Scan again for a current suggestion."
+msgstr "请重新扫描以获取当前建议。"
+
+msgid "Scan failed"
+msgstr "扫描失败"
+
+msgid "Scan failed. Previous observations, if any, are stale. "
+msgstr "扫描失败。之前的扫描结果（如有）已过期。"
+
+msgid "Scan nearby networks"
+msgstr "扫描附近网络"
+
+msgid "Scan on demand. Wi-Fi traffic can pause briefly during a scan."
+msgstr "按需扫描。扫描期间无线流量可能短暂停顿。"
+
+msgid "Scan snapshot: "
+msgstr "扫描快照："
+
+msgid "Scanning…"
+msgstr "正在扫描…"
+
+msgid "Search devices"
+msgstr "搜索设备"
+
+msgid "See how nearby Wi-Fi overlaps"
+msgstr "查看附近无线网络的重叠情况"
+
+msgid "Seen via"
+msgstr "发现端口"
+
+msgid "Servers"
+msgstr "服务器"
+
+msgid "Set friendly name"
+msgstr "设置显示名称"
+
+msgid "Set static lease"
+msgstr "设置静态租约"
+
+msgid "Shared"
+msgstr "共享"
+
+msgid "Showing"
+msgstr "显示"
+
+msgid "Showing the strongest 50 observations."
+msgstr "显示信号最强的 50 条记录。"
+
+msgid ""
+"Signal-weighted overlap estimate, not a speed guarantee. Hidden transmitters"
+" and non-Wi-Fi interference are not measured."
+msgstr "按信号强度加权的重叠估算，不保证实际速度。未检测隐藏发射源和非 Wi-Fi 干扰。"
+
+msgid "Since counter reset"
+msgstr "自计数器重置以来"
+
+msgid "Since last read"
+msgstr "自上次读取以来"
+
+msgid "Some data unavailable or stale"
+msgstr "部分数据不可用或已过期"
+
+msgid ""
+"Some sources could not be read. Cached rows may be outdated; actions needing"
+" an unavailable source are hidden."
+msgstr "部分数据源无法读取。缓存记录可能已过期；依赖不可用数据源的操作已隐藏。"
+
+msgid "Some sources unavailable; retained rows are from their last snapshot."
+msgstr "部分数据源不可用；保留的记录来自其最近一次快照。"
+
+msgid "Stale"
+msgstr "已过期"
+
+msgid "Stale (cached)"
+msgstr "已过期（缓存）"
+
+msgid "Stale neighbours"
+msgstr "已过期邻居记录"
+
+msgid "Static"
+msgstr "静态"
+
+msgid "Static leases"
+msgstr "静态租约"
+
+msgid "Storage data unavailable"
+msgstr "存储数据不可用"
+
+msgid "Strongest 512 observations retained"
+msgstr "保留信号最强的 512 条记录"
+
+msgid "Suggested channel width"
+msgstr "建议的信道频宽"
+
+msgid ""
+"This device already has a saved name. Close this form and refresh the device"
+" list."
+msgstr "此设备已有保存的名称。请关闭此窗口并刷新设备列表。"
+
+msgid "This reservation changed. Close this form and refresh the device list."
+msgstr "此保留地址已更改。请关闭此窗口并刷新设备列表。"
+
+msgid "This saved name changed. Close this form and refresh the device list."
+msgstr "此保存名称已更改。请关闭此窗口并刷新设备列表。"
+
+msgid "Time format"
+msgstr "时间格式"
+
+msgid "Time service"
+msgstr "时间服务"
+
+msgid "Time sources"
+msgstr "时间源"
+
+msgid "Traffic counters unavailable"
+msgstr "流量计数器不可用"
+
+msgid "Tx/Rx are radio link rates at the router, not measured throughput."
+msgstr "发送／接收速率是路由器报告的无线链路速率，并非实测吞吐量。"
+
+msgid "Unavailable"
+msgstr "不可用"
+
+msgid "Unlimited"
+msgstr "不限"
+
+msgid "Unnamed device"
+msgstr "未命名设备"
+
+msgid "Unreachable"
+msgstr "不可达"
+
+msgid "Unresolved"
+msgstr "未解析"
+
+msgid "Updated"
+msgstr "已更新"
+
+msgid "Uplink"
+msgstr "上行链路"
+
+msgid "Usable"
+msgstr "可用"
+
+msgid "Use DHCP servers"
+msgstr "使用 DHCP 提供的时间服务器"
+
+msgid "Using a cached vendor database; its update was unavailable."
+msgstr "正在使用缓存的厂商数据库，暂时无法更新。"
+
+msgid "Vendor database ready"
+msgstr "厂商数据库已就绪"
+
+msgid "Vendor lookup mode"
+msgstr "厂商查询模式"
+
+msgid ""
+"Vendor lookup unavailable. Check Internet access and retry; device details "
+"remain usable."
+msgstr "厂商查询不可用。请检查互联网连接后重试；设备详情仍可使用。"
+
+msgid "Vendor matching runs in this browser. Device MAC addresses stay local."
+msgstr "厂商匹配在浏览器中进行，设备 MAC 地址保留在本地。"
+
+msgid "Vendor not in database"
+msgstr "数据库中未找到厂商"
+
+msgid "Vendor not yet looked up"
+msgstr "尚未查询厂商"
+
+msgid "Vendor unavailable"
+msgstr "厂商信息不可用"
+
+msgid "Vendors"
+msgstr "厂商"
+
+msgid "WAN device unavailable"
+msgstr "WAN 设备不可用"
+
+msgid "WAN down"
+msgstr "WAN 未连接"
+
+msgid "WAN interface counters; accelerated traffic coverage is unverified."
+msgstr "WAN 接口计数器；尚未验证是否覆盖硬件加速流量。"
+
+msgid "WAN interface is down"
+msgstr "WAN 接口未启动"
+
+msgid "WAN status unavailable"
+msgstr "WAN 状态不可用"
+
+msgid "WAN up"
+msgstr "WAN 已连接"
+
+msgid "Waiting for the next CPU sample"
+msgstr "等待下一个 CPU 样本"
+
+msgid "Waiting for traffic samples"
+msgstr "等待流量样本"
+
+msgid "Weakest client"
+msgstr "信号最弱的客户端"
+
+msgid "Wireless data unavailable"
+msgstr "无线数据不可用"
+
+msgid ""
+"Wireshark vendor-prefix database; cached in this browser for seven days. A "
+"registered prefix owner does not identify a device model."
+msgstr "Wireshark 厂商前缀数据库，在浏览器中缓存七天。登记的前缀持有者不能用于识别设备型号。"
+
+msgid "Writable overlay"
+msgstr "可写系统空间"
+
+msgid "available"
+msgstr "可用"
+
+msgid "cores"
+msgstr "核心"
+
+msgid "d"
+msgstr "天"
+
+msgid "free"
+msgstr "空闲"
+
+msgid "h"
+msgstr "小时"
+
+msgid "max"
+msgstr "最大"
+
+msgid "min"
+msgstr "最小"
+
+msgid "overlapping networks in this scan."
+msgstr "本次扫描中存在重叠的网络。"
+
+msgid "reserved"
+msgstr "预留"
+
+msgid "strongest"
+msgstr "最强"
+
+msgid "total"
+msgstr "总计"
+
+msgid "unusable observations omitted"
+msgstr "已省略不可用的扫描结果"
+
+msgid "with static leases"
+msgstr "具有静态租约"
