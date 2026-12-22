@@ -383,7 +383,7 @@ define Device/xiaomi_cr881x
 	DEVICE_DTS_CONFIG := config@mp03.3
 	DEVICE_PACKAGES := ipq-wifi-xiaomi_cr881x ath11k-firmware-ipq5018-qcn6122 \
 		-ath11k-firmware-ipq5018 \
-		-dnsmasq-full dnsmasq \
+		-dnsmasq dnsmasq-full \
 		ethtool ip-full tcpdump phytool mii-tool luci-light luci-app-portstatus \
 		autocore \
 		kmod-net-dsa kmod-dsa-yt921x \
@@ -396,7 +396,6 @@ TARGET_DEVICES += xiaomi_cr881x
 
 define Device/xiaomi_cr881x_nss
 	$(call Device/xiaomi_cr881x)
-	DEVICE_PACKAGES := $(filter-out -dnsmasq-full dnsmasq,$(DEVICE_PACKAGES)) -dnsmasq dnsmasq-full
 	DEVICE_VARIANT := Native NSS QinQ experiment
 	DEVICE_DTS := ipq5018-cr881x-nss
 	BOARD_NAME := xiaomi_cr881x
