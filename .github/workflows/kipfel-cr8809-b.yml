@@ -44,7 +44,7 @@ jobs:
           cp configs/kipfel_cr8809_b.config .config
           python3 scripts/release-apps.py prepare --edition public --record release-apps.json
           make defconfig
-          for pkg in kmod-dsa kmod-dsa-yt921x ipq-wifi-xiaomi_cr881x ath11k-firmware-ipq5018-qcn6122 kmod-ath11k-ahb kmod-qca-nss-dp kmod-qca-nss-drv nss-firmware-ipq50xx hostapd-common wpad-mesh-mbedtls kmod-mac80211 sing-box-tiny luci-app-homeproxy luci-i18n-homeproxy-zh-cn kmod-nft-tproxy kmod-nft-socket dnsmasq-full; do
+          for pkg in ucode-mod-math kmod-dsa kmod-dsa-yt921x ipq-wifi-xiaomi_cr881x ath11k-firmware-ipq5018-qcn6122 kmod-ath11k-ahb kmod-qca-nss-dp kmod-qca-nss-drv nss-firmware-ipq50xx hostapd-common wpad-mesh-mbedtls kmod-mac80211 sing-box-tiny luci-app-homeproxy luci-i18n-homeproxy-zh-cn kmod-nft-tproxy kmod-nft-socket dnsmasq-full; do
             grep -Fx "CONFIG_PACKAGE_${pkg}=y" .config
           done
           grep -Fx 'CONFIG_SING_BOX_TINY_BUILD_QUIC=y' .config
@@ -66,7 +66,7 @@ jobs:
           python3 scripts/release-apps.py check --edition public --record release-apps.json --manifest bin/targets/*/*/*.manifest
           grep -q '^luci-i18n-base-zh-cn ' bin/targets/qualcommax/ipq50xx/*.manifest
           cd bin/targets/qualcommax/ipq50xx
-          for pkg in kmod-dsa kmod-dsa-yt921x ipq-wifi-xiaomi_cr881x ath11k-firmware-ipq5018-qcn6122 kmod-ath11k-ahb kmod-qca-nss-dp kmod-qca-nss-drv nss-firmware-ipq50xx hostapd-common wpad-mesh-mbedtls kmod-mac80211 sing-box-tiny luci-app-homeproxy luci-i18n-homeproxy-zh-cn kmod-nft-tproxy kmod-nft-socket dnsmasq-full; do
+          for pkg in ucode-mod-math kmod-dsa kmod-dsa-yt921x ipq-wifi-xiaomi_cr881x ath11k-firmware-ipq5018-qcn6122 kmod-ath11k-ahb kmod-qca-nss-dp kmod-qca-nss-drv nss-firmware-ipq50xx hostapd-common wpad-mesh-mbedtls kmod-mac80211 sing-box-tiny luci-app-homeproxy luci-i18n-homeproxy-zh-cn kmod-nft-tproxy kmod-nft-socket dnsmasq-full; do
             grep "^$pkg " *.manifest
           done
           if grep '^sing-box ' *.manifest; then exit 1; fi
