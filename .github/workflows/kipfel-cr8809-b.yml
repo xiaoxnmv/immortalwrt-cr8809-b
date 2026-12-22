@@ -9,6 +9,20 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: zcop/immortalwrt
+          ref: 61c3505670f6e0c48ca8fd1a00026744617f6aa6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: .kipfel
+          persist-credentials: false
+      - name: Overlay only the custom profile on the running R6 release
+        run: |
+          test "$(git -C .kipfel rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C .kipfel archive HEAD configs/kipfel_cr8809_b.config feeds.conf files/             scripts/kipfel-homeproxy.py scripts/release-apps.py             target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/mi_dualboot.sh             target/linux/qualcommax/image/ipq50xx.mk | tar -xf -
+          test -f files/etc/cr881x-merged-layout
+          test -f files/etc/nftables.d/91-kipfel.nft
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -56,7 +70,8 @@ jobs:
           if grep '^sing-box ' *.manifest; then exit 1; fi
           ls -lh *cr881x*sysupgrade*
           cd -
-          git rev-parse HEAD > bin/targets/qualcommax/ipq50xx/kipfel-source-commit.txt
+          git rev-parse HEAD > bin/targets/qualcommax/ipq50xx/r6-source-commit.txt
+          echo "$GITHUB_SHA" > bin/targets/qualcommax/ipq50xx/kipfel-source-commit.txt
           cp .config bin/targets/qualcommax/ipq50xx/kipfel-build.config
       - uses: actions/upload-artifact@v4
         if: always()
