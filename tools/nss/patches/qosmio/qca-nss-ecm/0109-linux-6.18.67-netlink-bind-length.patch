@@ -1,0 +1,14 @@
+Use the sockaddr callback declared by the pinned 6.18.67 kernel.
+Pass the actual netlink address length.
+
+--- a/ecm_interface.c
++++ b/ecm_interface.c
+@@ -8209,7 +8209,7 @@
+ 	saddr.nl_groups = RTNLGRP_LINK;
+ 	saddr.nl_pid    = current->pid;
+ 
+-	err = __ewn.sock->ops->bind(__ewn.sock, (struct sockaddr *)&saddr, sizeof(struct sockaddr));
++	err = __ewn.sock->ops->bind(__ewn.sock, (struct sockaddr *)&saddr, sizeof(saddr));
+ 	if (err < 0) {
+ 		DEBUG_ERROR("failed to bind sock\n");
+ 		goto exit2;

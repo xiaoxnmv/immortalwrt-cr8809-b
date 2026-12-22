@@ -396,6 +396,7 @@ TARGET_DEVICES += xiaomi_cr881x
 
 define Device/xiaomi_cr881x_nss
 	$(call Device/xiaomi_cr881x)
+	DEVICE_PACKAGES := $(filter-out -dnsmasq-full dnsmasq,$(DEVICE_PACKAGES)) -dnsmasq dnsmasq-full
 	DEVICE_VARIANT := Native NSS QinQ experiment
 	DEVICE_DTS := ipq5018-cr881x-nss
 	BOARD_NAME := xiaomi_cr881x

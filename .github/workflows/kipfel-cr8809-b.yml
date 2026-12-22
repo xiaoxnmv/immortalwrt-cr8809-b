@@ -21,13 +21,20 @@ jobs:
       - name: Install feeds
         run: |
           ./scripts/feeds update -a
+          python3 scripts/kipfel-homeproxy.py
+          ./scripts/feeds update -i luci packages
           ./scripts/feeds install -a
       - name: Configure Chinese CR8809 B build
         run: |
           cp configs/kipfel_cr8809_b.config .config
           python3 scripts/release-apps.py prepare --edition public --record release-apps.json
           make defconfig
-          grep -qx 'CONFIG_PACKAGE_sing-box=y' .config
+          for pkg in sing-box-tiny luci-app-homeproxy luci-i18n-homeproxy-zh-cn kmod-nft-tproxy kmod-nft-socket dnsmasq-full; do
+            grep -Fx "CONFIG_PACKAGE_${pkg}=y" .config
+          done
+          grep -Fx 'CONFIG_SING_BOX_TINY_BUILD_QUIC=y' .config
+          grep -Fx 'CONFIG_SING_BOX_TINY_BUILD_UTLS=y' .config
+          if grep -Fx 'CONFIG_PACKAGE_sing-box=y' .config; then exit 1; fi
           grep -qx 'CONFIG_PACKAGE_luci-i18n-base-zh-cn=y' .config
           grep -qx 'CONFIG_PACKAGE_kmod-tun=y' .config
           chmod +x files/etc/uci-defaults/99-kipfel-local
@@ -39,7 +46,13 @@ jobs:
         run: |
           python3 scripts/release-apps.py check --edition public --record release-apps.json --manifest bin/targets/*/*/*.manifest
           grep -q '^luci-i18n-base-zh-cn ' bin/targets/qualcommax/ipq50xx/*.manifest
-          grep -q '^sing-box ' bin/targets/qualcommax/ipq50xx/*.manifest
+          cd bin/targets/qualcommax/ipq50xx
+          for pkg in sing-box-tiny luci-app-homeproxy luci-i18n-homeproxy-zh-cn kmod-nft-tproxy kmod-nft-socket dnsmasq-full; do
+            grep "^$pkg " *.manifest
+          done
+          if grep '^sing-box ' *.manifest; then exit 1; fi
+          ls -lh *cr881x*sysupgrade*
+          cd -
           git rev-parse HEAD > bin/targets/qualcommax/ipq50xx/kipfel-source-commit.txt
           cp .config bin/targets/qualcommax/ipq50xx/kipfel-build.config
       - uses: actions/upload-artifact@v4
