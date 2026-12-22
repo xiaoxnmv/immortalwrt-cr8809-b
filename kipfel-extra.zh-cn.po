@@ -1,0 +1,509 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " (Max 1h == 3600)"
+msgstr " （最长 1 小时，即 3600 秒）"
+
+msgid " Requires hardware NAT support."
+msgstr " 需要硬件 NAT 支持。"
+
+msgid ""
+" and either correct the unusual configuration or remove the offending VLAN "
+"assignments before returning here."
+msgstr "，修正异常配置或移除冲突的 VLAN 分配后再返回本页。"
+
+msgid " or "
+msgstr " 或 "
+
+msgid " page."
+msgstr " 页面。"
+
+msgid "; invalid MAC: "
+msgstr "，无效的 MAC 地址为 "
+
+msgid "Advanced"
+msgstr "高级"
+
+msgid "Advanced MAC options"
+msgstr "高级 MAC 地址选项"
+
+msgid "Affected ports: "
+msgstr "受影响的端口为 "
+
+msgid "After apply"
+msgstr "应用后"
+
+msgid "All LAN"
+msgstr "全部设为内网"
+
+msgid "All ports join LAN; WAN interfaces are removed."
+msgstr "所有端口加入内网，并移除外网接口。"
+
+msgid "Allow broadcast"
+msgstr "允许广播"
+
+msgid "Allow unknown multicast"
+msgstr "允许未知组播"
+
+msgid "An operation may have partly applied. Refresh before trying again."
+msgstr "操作可能只完成了一部分，请刷新后重试。"
+
+msgid ""
+"An optional CPU-based egress limit on an existing Linux interface. "
+"Accelerated traffic may bypass it."
+msgstr "可对现有 Linux 接口使用 CPU 限制出站速率。硬件加速的流量可能绕过限制。"
+
+msgid "Applies now; startup restore is off."
+msgstr "立即生效，开机不恢复。"
+
+msgid "Applies to traffic leaving this socket, toward its connected device."
+msgstr "限制从该网口发往所连设备的流量。"
+
+msgid "Apply & save"
+msgstr "应用并保存"
+
+msgid "Apply and reload"
+msgstr "应用并重新加载"
+
+msgid "Apply port roles?"
+msgstr "应用端口角色设置？"
+
+msgid "Apply saved profile"
+msgstr "应用已保存的配置"
+
+msgid "Apply saved profile?"
+msgstr "应用已保存的配置？"
+
+msgid ""
+"Applying the profile restores all saved port and software limits, including "
+"forwarding settings. Stopping it removes the running limits and turns "
+"startup restore off. Your saved settings are kept."
+msgstr "应用后将恢复已保存的端口限速、软件限速及转发设置。停用后将移除当前限速并关闭开机恢复，已保存的设置会保留。"
+
+msgid "Automatic / keep existing"
+msgstr "自动或保留现有设置"
+
+msgid "Board"
+msgstr "主板"
+
+msgid "Broadcast restricted"
+msgstr "已限制广播"
+
+msgid "Burst size"
+msgstr "突发大小"
+
+msgid "Burst size (bytes)"
+msgstr "突发大小（字节）"
+
+msgid "Burst size must be a whole number from 64 to 1048512 bytes."
+msgstr "突发大小必须是 64 到 1048512 之间的整数字节数。"
+
+msgid "Changes are not applied."
+msgstr "尚未应用更改。"
+
+msgid "Channel analysis"
+msgstr "信道分析"
+
+msgid "Choose a preset to replace the current custom port layout."
+msgstr "选择预设以替换当前自定义端口布局。"
+
+msgid "Choose at least one socket."
+msgstr "请至少选择一个网口。"
+
+msgid "Choose mode…"
+msgstr "选择模式…"
+
+msgid ""
+"Choose the sockets that should share this speed limit. Forwarding settings "
+"are kept for each port."
+msgstr "选择共用此限速的网口。各端口的转发设置将保留。"
+
+msgid "Close this dialog and refresh status before retrying."
+msgstr "请关闭此窗口并刷新状态后重试。"
+
+msgid "Configure VLANs and per-port VLAN membership on bridge device "
+msgstr "配置以下网桥的 VLAN 和各端口的 VLAN 成员关系 "
+
+msgid "Confirm the change from the page that started it."
+msgstr "请在发起更改的页面确认。"
+
+msgid "Conflicting roles"
+msgstr "端口角色冲突"
+
+msgid "Connectivity"
+msgstr "连接状态"
+
+msgid "Controls are unavailable. Refresh to try again."
+msgstr "控件暂不可用，请刷新后重试。"
+
+msgid "Could not confirm port roles."
+msgstr "无法确认端口角色。"
+
+msgid "Could not refresh. Last-read settings may be stale. "
+msgstr "刷新失败，上次读取的设置可能已过期。"
+
+msgid "Could not start applying port roles."
+msgstr "无法开始应用端口角色。"
+
+msgid ""
+"Current LAN membership is unavailable; unknown roles are left unclassified."
+msgstr "无法读取当前内网成员，未知角色暂不分类。"
+
+msgid "Custom speed (Mbps)"
+msgstr "自定义速率（Mbps）"
+
+msgid "Default forwarding"
+msgstr "默认转发"
+
+msgid ""
+"Define additional DHCP options,  for example "
+"\"<code>6,192.168.2.1,192.168.2.2</code>\" which advertises different DNS "
+"servers to clients (dnsmasq only)."
+msgstr ""
+"定义额外的 DHCP 选项，例如“<code>6,192.168.2.1,192.168.2.2</code>”可向客户端分发不同的 DNS "
+"服务器（仅限 dnsmasq）。"
+
+msgid "Delete file…"
+msgstr "删除文件…"
+
+msgid "Direct edits apply now. Startup restore is off."
+msgstr "直接修改立即生效，开机不恢复。"
+
+msgid ""
+"Disable the current software limit before choosing a different interface."
+msgstr "请先禁用当前软件限速，再选择其他接口。"
+
+msgid "Dual WAN"
+msgstr "双外网"
+
+msgid "Edit "
+msgstr "编辑 "
+
+msgid "Edit software limit"
+msgstr "编辑软件限速"
+
+msgid ""
+"Enter a speed from 0.001 to 2500 Mbps, with at most three decimal places."
+msgstr "请输入 0.001 至 2500 Mbps 的速率，最多保留三位小数。"
+
+msgid "Enter an existing interface name, up to 15 characters."
+msgstr "请输入现有接口名称，最长 15 个字符。"
+
+msgid "Existing interface"
+msgstr "现有接口"
+
+msgid "Firewall status"
+msgstr "防火墙状态"
+
+msgid "Forwarding"
+msgstr "转发"
+
+msgid "Generate new MAC addresses on apply"
+msgstr "应用时生成新的 MAC 地址"
+
+msgid "Helper output"
+msgstr "辅助程序输出"
+
+msgid "Inactive"
+msgstr "未启用"
+
+msgid "Keep changes"
+msgstr "保留更改"
+
+msgid "LAN"
+msgstr "内网（LAN）"
+
+msgid "LAN 1"
+msgstr "内网口 1"
+
+msgid "LAN 2"
+msgstr "内网口 2"
+
+msgid "LAN 3"
+msgstr "内网口 3"
+
+msgid "Last read"
+msgstr "上次读取"
+
+msgid "Last read: "
+msgstr "上次读取时间为 "
+
+msgid "Leave the default 65536 unless you need different burst handling."
+msgstr "如无特殊突发流量处理需求，请保留默认值 65536。"
+
+msgid "Limit traffic leaving each socket."
+msgstr "限制各网口的出站流量。"
+
+msgid "Logs"
+msgstr "日志"
+
+msgid ""
+"Maximum time allowed  between sending unsolicited <abbr title=\"Router "
+"Advertisement, ICMPv6 Type 134\">RA</abbr>. Default is 600 seconds."
+msgstr "主动发送路由通告（RA）的最长间隔，默认为 600 秒。"
+
+msgid ""
+"Minimum time allowed  between sending unsolicited <abbr title=\"Router "
+"Advertisement, ICMPv6 Type 134\">RA</abbr>. Default is 200 seconds."
+msgstr "主动发送路由通告（RA）的最短间隔，默认为 200 秒。"
+
+msgid "Multicast restricted"
+msgstr "已限制组播"
+
+msgid "Navigation could not be loaded. Reload this page."
+msgstr "无法加载导航，请刷新本页。"
+
+msgid "Networking is reloading. Keep this page open for confirmation."
+msgstr "正在重新加载网络，请保持页面打开以便确认。"
+
+msgid "New distinct MAC addresses will be generated."
+msgstr "将生成互不相同的新 MAC 地址。"
+
+msgid "No changes selected."
+msgstr "未选择任何更改。"
+
+msgid "No limit"
+msgstr "不限速"
+
+msgid "No limit saved"
+msgstr "未保存限速设置"
+
+msgid "No response available."
+msgstr "无响应。"
+
+msgid "Not yet read"
+msgstr "尚未读取"
+
+msgid "One WAN uplink; the remaining ports join LAN."
+msgstr "一个外网上行口，其余端口加入内网。"
+
+msgid "Optional overrides. Dual WAN keeps the two MAC addresses distinct."
+msgstr "可选的自定义设置。双外网模式下两个 MAC 地址保持不同。"
+
+msgid "Please review the configuration via the legacy "
+msgstr "请使用旧版页面检查配置 "
+
+msgid "Port assignment"
+msgstr "端口分配"
+
+msgid ""
+"Port capabilities are unavailable. Reload this page before changing roles."
+msgstr "无法获取端口能力，请刷新本页后再更改角色。"
+
+msgid "Port roles kept."
+msgstr "端口角色已保留。"
+
+msgid "Port settings saved."
+msgstr "端口设置已保存。"
+
+msgid "Port setup"
+msgstr "端口设置"
+
+msgid "Port speed limits"
+msgstr "端口限速"
+
+msgid "Profile & startup"
+msgstr "配置与启动"
+
+msgid "Profile updated."
+msgstr "配置已更新。"
+
+msgid "QoS settings are unavailable."
+msgstr "服务质量（QoS）设置不可用。"
+
+msgid "Read-only access"
+msgstr "只读访问"
+
+msgid "Refresh on demand"
+msgstr "按需刷新"
+
+msgid "Refresh the port settings before applying changes."
+msgstr "请先刷新端口设置再应用更改。"
+
+msgid ""
+"Require version %h %h,\n"
+"installed %h"
+msgstr ""
+"需要版本 %h %h，\n"
+"已安装 %h"
+
+msgid "Reset selection"
+msgstr "重置选择"
+
+msgid "Restore at startup: off"
+msgstr "开机恢复已关闭"
+
+msgid "Restore at startup: on"
+msgstr "开机恢复已开启"
+
+msgid "Restricting forwarding can disrupt discovery and address resolution."
+msgstr "限制转发可能影响设备发现和地址解析。"
+
+msgid "Review changes"
+msgstr "检查更改"
+
+msgid ""
+"Router Lifetime published  in <abbr title=\"Router Advertisement, ICMPv6 "
+"Type 134\">RA</abbr> messages.  Maximum is 9000 seconds."
+msgstr "路由通告（RA）中发布的路由器生存时间，最长 9000 秒。"
+
+msgid "Saved limit"
+msgstr "已保存的限速"
+
+msgid "Saved limits are settings, not measured traffic speeds."
+msgstr "已保存的限速为设定值，并非实测速率。"
+
+msgid "Select Keep changes within 60 seconds to keep these port roles."
+msgstr "请在 60 秒内选择“保留更改”以保留端口角色设置。"
+
+msgid "Set several ports"
+msgstr "批量设置端口"
+
+msgid ""
+"Settings changed since this page was read. Cancel, refresh and review your "
+"changes."
+msgstr "读取页面后设置已更改，请取消并刷新，再核对更改。"
+
+msgid "Single WAN"
+msgstr "单外网"
+
+msgid "Socket"
+msgstr "网口"
+
+msgid "Software interface limiter"
+msgstr "软件接口限速"
+
+msgid "Software limit saved."
+msgstr "软件限速已保存。"
+
+msgid "Speed limit"
+msgstr "限速"
+
+msgid "Speed must be between 0.001 and 2500 Mbps."
+msgstr "速率必须在 0.001 至 2500 Mbps 之间。"
+
+msgid "Standalone port"
+msgstr "独立端口"
+
+msgid "Startup state unknown"
+msgstr "开机状态未知"
+
+msgid "Status could not be read."
+msgstr "无法读取状态。"
+
+msgid "Status details"
+msgstr "状态详情"
+
+msgid "Stop saved profile"
+msgstr "停用已保存的配置"
+
+msgid "Stop saved profile?"
+msgstr "停用已保存的配置？"
+
+msgid "System details"
+msgstr "系统详情"
+
+msgid ""
+"The <abbr title=\"Maximum Transmission Unit\">MTU</abbr>  to be published in"
+" <abbr title=\"Router Advertisement, ICMPv6 Type 134\">RA</abbr> messages. "
+"Minimum is 1280 bytes."
+msgstr "路由通告（RA）中发布的最大传输单元（MTU），最小为 1280 字节。"
+
+msgid ""
+"The bridge device \"%s\" has a VLAN configuration that this view cannot "
+"represent. "
+msgstr "网桥“%s”的 VLAN 配置无法在此页面显示。"
+
+msgid ""
+"The maximum hops  to be published in <abbr title=\"Router "
+"Advertisement\">RA</abbr> messages. Maximum is 255 hops."
+msgstr "路由通告（RA）中发布的最大跳数，最多 255 跳。"
+
+msgid "The operation failed."
+msgstr "操作失败。"
+
+msgid "The profile may have partly applied. Refresh before trying again."
+msgstr "配置可能仅部分生效，请刷新后重试。"
+
+msgid ""
+"The software limit may have partly applied. Refresh before trying again."
+msgstr "软件限速可能仅部分生效，请刷新后重试。"
+
+msgid ""
+"This immediately reapplies all saved port and software limits and forwarding"
+" settings, and restores them at startup."
+msgstr "立即重新应用所有已保存的端口限速、软件限速和转发设置，并在开机时恢复。"
+
+msgid ""
+"This removes the running port and software limits and disables startup "
+"restore. Saved limits are kept. Saved forwarding settings are reapplied."
+msgstr "移除当前端口限速和软件限速，关闭开机恢复。保留已保存的限速，并重新应用已保存的转发设置。"
+
+msgid "Traffic control"
+msgstr "流量控制"
+
+msgid "Two WAN uplinks. Failover or balancing is configured separately."
+msgstr "两个外网上行口。故障切换或负载均衡需单独配置。"
+
+msgid "Uses CPU software shaping; accelerated traffic may bypass this limit."
+msgstr "使用 CPU 进行软件整形，加速流量可能绕过此限制。"
+
+msgid "WAN"
+msgstr "外网（WAN）"
+
+msgid "WAN (LAN4)"
+msgstr "外网口（LAN4）"
+
+msgid "WAN MAC addresses will be kept distinct."
+msgstr "外网口的 MAC 地址将保持不同。"
+
+msgid "WAN port roles"
+msgstr "外网口角色"
+
+msgid ""
+"WAN uplinks use DHCP. All LAN removes WAN interfaces. Networking reloads and"
+" restores the previous settings unless you confirm within 60 seconds."
+msgstr "外网上行使用 DHCP。全部设为内网将移除外网接口。网络会重新加载，若未在 60 秒内确认，将恢复原设置。"
+
+msgid "WAN1"
+msgstr "外网 1"
+
+msgid "WAN1 MAC"
+msgstr "外网 1 的 MAC 地址"
+
+msgid "WAN1 port"
+msgstr "外网口 1"
+
+msgid "WAN2"
+msgstr "外网 2"
+
+msgid "WAN2 MAC"
+msgstr "外网 2 的 MAC 地址"
+
+msgid "WAN2 port"
+msgstr "外网口 2"
+
+msgid "WireGuard status"
+msgstr "WireGuard 状态"
+
+msgid "Working…"
+msgstr "处理中…"
+
+msgid "You can enable VLAN filtering on a bridge from the "
+msgstr "可在以下页面为网桥启用 VLAN 过滤 "
+
+msgid "ports completed. "
+msgstr " 个端口已完成。"
+
+msgid "QoS"
+msgstr "服务质量（QoS）"
+
+msgid "NAS"
+msgstr "网络存储（NAS）"
+
+msgid "WAN Mode"
+msgstr "外网模式"
