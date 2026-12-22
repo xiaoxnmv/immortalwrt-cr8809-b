@@ -103,6 +103,7 @@ jobs:
         with:
           name: kipfel-full-build
           path: |
+            bin/targets/qualcommax/ipq50xx/*imagebuilder*.tar.zst
             bin/targets/qualcommax/ipq50xx/*cr881x*
             bin/targets/qualcommax/ipq50xx/kipfel-*
             bin/targets/qualcommax/ipq50xx/r6-source-commit.txt

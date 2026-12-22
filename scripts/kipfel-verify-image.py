@@ -93,9 +93,11 @@ def main():
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp)
             (target/'root.sqfs').write_bytes(raw)
-            subprocess.run(['unsquashfs', '-quiet', '-no-progress', '-d', str(target/'root'),
+            subprocess.run(['sudo', 'unsquashfs', '-quiet', '-no-progress', '-d', str(target/'root'),
                             str(target/'root.sqfs')], check=True)
             root = target/'root'
+            import os
+            subprocess.run(['sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(root)], check=True)
             (root/'tmp').mkdir(exist_ok=True)
             shutil.copy2('/usr/bin/qemu-aarch64-static', root/'tmp/qemu')
             subprocess.run(['sudo', 'chroot', str(root), '/tmp/qemu', '/usr/bin/ucode', '-e',
