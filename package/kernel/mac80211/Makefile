@@ -142,9 +142,9 @@ endef
 define KernelPackage/mac80211
   $(call KernelPackage/mac80211/Default)
   TITLE:=Linux 802.11 Wireless Networking Stack
-  # hostapd itself needs our staged nl80211.h. Keep its common files
-  # as a runtime dependency without introducing a reverse build edge.
-  EXTRA_DEPENDS+= , hostapd-common
+  # The CR881x profile selects hostapd-common explicitly and wpad
+  # requires the matching version. Do not depend on hostapd here:
+  # it must build after mac80211 stages nl80211.h.
   # +kmod-crypto-cmac is a runtime only dependency of net/mac80211/aes_cmac.c
   DEPENDS+= +kmod-cfg80211 +kmod-crypto-cmac +kmod-crypto-ccm +kmod-crypto-gcm \
 	+ATH11K_NSS_SUPPORT:kmod-qca-nss-drv \
