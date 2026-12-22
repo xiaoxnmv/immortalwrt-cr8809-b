@@ -19,7 +19,7 @@ change(sb, " +SING_BOX_BUILD_NAIVE_OUTBOUND:libcronet", "")
 change(sb, " +SING_BOX_TINY_BUILD_NAIVE_OUTBOUND:libcronet", "")
 change(sb, "config SING_BOX_BUILD_NAIVE_OUTBOUND\n  def_bool y",
        "config SING_BOX_BUILD_NAIVE_OUTBOUND\n  def_bool n")
-change(hp / "Makefile", "+sing-box ", "+sing-box-tiny ")
+change(hp / "Makefile", "+sing-box ", "+sing-box-tiny +ucode-mod-math ")
 init = hp / "root/etc/init.d/homeproxy"
 change(init, "start_service() {", """start_service() {
     # Never take over DNS or start a second client during migration.

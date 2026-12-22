@@ -1,12 +1,21 @@
-name: Kipfel CR8809 B Chinese firmware
+name: Kipfel full build and offline ImageBuilder
 on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: kipfel-full-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    permissions:
+      contents: write
+    outputs:
+      builder_tag: ${{ steps.bundle.outputs.tag }}
+    env:
+      CCACHE_MAXSIZE: 2G
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,70 +26,95 @@ jobs:
         with:
           path: .kipfel
           persist-credentials: false
-      - name: Overlay only the custom profile on the running R6 release
+      - name: Apply our profile to the tested R6 base
         run: |
           test "$(git -C .kipfel rev-parse HEAD)" = "$GITHUB_SHA"
-          git -C .kipfel archive HEAD configs/kipfel_cr8809_b.config feeds.conf files/             scripts/kipfel-homeproxy.py scripts/release-apps.py             target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/mi_dualboot.sh             target/linux/qualcommax/image/ipq50xx.mk | tar -xf -
+          git -C .kipfel archive HEAD configs/kipfel_cr8809_b.config feeds.conf files/ scripts/kipfel-homeproxy.py scripts/release-apps.py target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/mi_dualboot.sh target/linux/qualcommax/image/ipq50xx.mk | tar -xf -
           test -f files/etc/cr881x-merged-layout
-          test -f files/etc/nftables.d/91-kipfel.nft
-      - name: Install build dependencies
+      - name: Install build and image verification tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang flex bison g++ gawk gcc-multilib g++-multilib gettext git libncurses-dev libssl-dev python3-setuptools rsync unzip zlib1g-dev file wget jq
+          sudo apt-get install -y build-essential clang flex bison g++ gawk gcc-multilib g++-multilib gettext git libncurses-dev libssl-dev python3-setuptools python3-venv rsync unzip zlib1g-dev file wget jq zstd squashfs-tools qemu-user-static
           echo 'int main() {}' | clang++ -std=c++23 -x c++ -fsyntax-only -
+          python3 -m venv /tmp/kipfel-python
+          /tmp/kipfel-python/bin/pip install dissect.squashfs==1.12
+          nproc
+          free -h
       - uses: actions/cache@v4
         with:
           path: dl
           key: kipfel-downloads-${{ hashFiles('feeds.conf', 'include/kernel-version.mk') }}
           restore-keys: kipfel-downloads-
-      - name: Install feeds
+      - uses: actions/cache@v4
+        with:
+          path: .ccache
+          key: kipfel-ccache-r6-${{ runner.os }}-${{ hashFiles('feeds.conf', 'configs/kipfel_cr8809_b.config') }}-${{ github.run_id }}
+          restore-keys: kipfel-ccache-r6-${{ runner.os }}-${{ hashFiles('feeds.conf', 'configs/kipfel_cr8809_b.config') }}-
+      - name: Install pinned feeds
         run: |
           ./scripts/feeds update -a
           python3 scripts/kipfel-homeproxy.py
           ./scripts/feeds update -i luci packages
           ./scripts/feeds install -a
-      - name: Configure Chinese CR8809 B build
+      - name: Configure and check required packages
         run: |
           cp configs/kipfel_cr8809_b.config .config
           python3 scripts/release-apps.py prepare --edition public --record release-apps.json
           make defconfig
-          for pkg in ucode-mod-math kmod-dsa kmod-dsa-yt921x ipq-wifi-xiaomi_cr881x ath11k-firmware-ipq5018-qcn6122 kmod-ath11k-ahb kmod-qca-nss-dp kmod-qca-nss-drv nss-firmware-ipq50xx hostapd-common wpad-mesh-mbedtls kmod-mac80211 sing-box-tiny luci-app-homeproxy luci-i18n-homeproxy-zh-cn kmod-nft-tproxy kmod-nft-socket dnsmasq-full; do
-            grep -Fx "CONFIG_PACKAGE_${pkg}=y" .config
-          done
-          grep -Fx 'CONFIG_SING_BOX_TINY_BUILD_QUIC=y' .config
-          grep -Fx 'CONFIG_SING_BOX_TINY_BUILD_UTLS=y' .config
-          if grep -Fx 'CONFIG_PACKAGE_sing-box=y' .config; then exit 1; fi
-          grep -qx 'CONFIG_PACKAGE_luci-i18n-base-zh-cn=y' .config
-          grep -qx 'CONFIG_PACKAGE_kmod-tun=y' .config
-          grep -E '^CONFIG_(SING_BOX|PACKAGE_(libcronet|gn|sing-box))' .config
-          grep -Fx 'CONFIG_DSA_YT921X_EXPERIMENTAL_QINQ=y' .config
-          grep -Fx 'CONFIG_ATH11K_NSS_MEM_PROFILE_256M=y' .config
+          python3 .kipfel/scripts/kipfel-build.py config
           cp .config kipfel-resolved.config
-          chmod +x files/etc/uci-defaults/99-kipfel-local
+          chmod +x files/etc/uci-defaults/*
       - name: Download sources
         run: make download -j8
-      - name: Compile
+      - name: Compile firmware and standalone ImageBuilder
         run: make -j"$(nproc)" || make -j1 V=s
-      - name: Verify and record build
+      - name: Verify final images, ARM executables and dependencies
         run: |
-          python3 scripts/release-apps.py check --edition public --record release-apps.json --manifest bin/targets/*/*/*.manifest
-          grep -q '^luci-i18n-base-zh-cn ' bin/targets/qualcommax/ipq50xx/*.manifest
-          cd bin/targets/qualcommax/ipq50xx
-          for pkg in ucode-mod-math kmod-dsa kmod-dsa-yt921x ipq-wifi-xiaomi_cr881x ath11k-firmware-ipq5018-qcn6122 kmod-ath11k-ahb kmod-qca-nss-dp kmod-qca-nss-drv nss-firmware-ipq50xx hostapd-common wpad-mesh-mbedtls kmod-mac80211 sing-box-tiny luci-app-homeproxy luci-i18n-homeproxy-zh-cn kmod-nft-tproxy kmod-nft-socket dnsmasq-full; do
-            grep "^$pkg " *.manifest
-          done
-          if grep '^sing-box ' *.manifest; then exit 1; fi
-          ls -lh *cr881x*sysupgrade* *cr881x*factory.ubi
-          cd -
-          git rev-parse HEAD > bin/targets/qualcommax/ipq50xx/r6-source-commit.txt
-          echo "$GITHUB_SHA" > bin/targets/qualcommax/ipq50xx/kipfel-source-commit.txt
-          cp .config bin/targets/qualcommax/ipq50xx/kipfel-build.config
+          target=bin/targets/qualcommax/ipq50xx
+          python3 scripts/release-apps.py check --edition public --record release-apps.json --manifest "$target"/*.manifest
+          python3 .kipfel/scripts/kipfel-build.py record --output "$target" --commit "$GITHUB_SHA"
+          /tmp/kipfel-python/bin/python .kipfel/scripts/kipfel-verify-image.py "$target" --emulate
+          cp .config "$target/kipfel-build.config"
+          python3 .kipfel/scripts/kipfel-build.py bundle --root .kipfel --output "$target" --commit "$GITHUB_SHA"
+      - name: Publish compiled base for future fast builds
+        id: bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          target=bin/targets/qualcommax/ipq50xx
+          tag="base-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python3 - "$target" <<'PY'
+          import pathlib, sys, tarfile, subprocess
+          root = pathlib.Path(sys.argv[1])
+          p = next(root.glob('*imagebuilder*.tar.zst'))
+          process = subprocess.Popen(['zstd', '-dc', str(p)], stdout=subprocess.PIPE)
+          with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
+              for entry in archive:
+                  if entry.isfile() and entry.size < 100000 and entry.name.endswith(('.pem', '.key')):
+                      data = archive.extractfile(entry).read()
+                      assert b'PRIVATE KEY' not in data, entry.name
+          process.stdout.close()
+          assert process.wait() == 0
+          PY
+          gh release create "$tag" "$target"/*imagebuilder*.tar.zst "$target/kipfel-builder.json" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "CR8809 B compiled base $GITHUB_RUN_ID" --notes 'Offline ImageBuilder with matching kernel and signed packages. Use the fast-build workflow to generate firmware.' --latest=false
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: kipfel-cr8809-b-zh-cn
+          name: kipfel-full-build
           path: |
-            bin/targets/qualcommax/ipq50xx/
+            bin/targets/qualcommax/ipq50xx/*cr881x*
+            bin/targets/qualcommax/ipq50xx/kipfel-*
+            bin/targets/qualcommax/ipq50xx/r6-source-commit.txt
+            bin/targets/qualcommax/ipq50xx/sha256sums
             logs/
             kipfel-resolved.config
           retention-days: 30
+  prove-fast-build:
+    needs: build
+    permissions:
+      contents: write
+    uses: ./.github/workflows/kipfel-fast.yml
+    with:
+      builder_tag: ${{ needs.build.outputs.builder_tag }}
+      publish: true

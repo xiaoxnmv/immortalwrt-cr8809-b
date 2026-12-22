@@ -1,0 +1,67 @@
+name: Kipfel fast firmware repack
+on:
+  workflow_dispatch:
+    inputs:
+      builder_tag:
+        description: Compiled base release tag, or latest
+        type: string
+        default: latest
+      publish:
+        description: Publish verified firmware to our Releases
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      builder_tag:
+        required: true
+        type: string
+      publish:
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  repack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install repacking and validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gawk unzip rsync zstd file wget libncurses-dev libssl-dev python3-venv squashfs-tools qemu-user-static
+          python3 -m venv /tmp/kipfel-python
+          /tmp/kipfel-python/bin/pip install dissect.squashfs==1.12
+      - name: Fetch compiled base from our repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILDER_TAG: ${{ inputs.builder_tag }}
+        run: |
+          mkdir -p bundle
+          if [ "$BUILDER_TAG" = latest ]; then
+            BUILDER_TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft==false and (.tag_name|startswith("base-")))] | .[0].tag_name')
+          fi
+          [[ "$BUILDER_TAG" =~ ^base-[0-9]+-[0-9]+$ ]]
+          gh release download "$BUILDER_TAG" --repo "$GITHUB_REPOSITORY" --pattern '*imagebuilder*.tar.zst' --pattern kipfel-builder.json --dir bundle
+          python3 scripts/kipfel-build.py compatible --bundle bundle
+          echo "Compiled base $BUILDER_TAG" >> "$GITHUB_STEP_SUMMARY"
+      - name: Repack without compiling toolchain, kernel or proxy
+        run: python3 scripts/kipfel-fast.py --bundle bundle --work /tmp/kipfel-ib --output output
+      - name: Verify firmware contents and run ARM module checks
+        run: /tmp/kipfel-python/bin/python scripts/kipfel-verify-image.py output --emulate
+      - name: Publish verified firmware
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="kipfel-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cp KIPFEL-UPDATE.md output/UPDATE.md
+          gh release create "$tag" output/*cr881x*factory.ubi output/*cr881x*sysupgrade.bin output/*cr881x*.manifest output/sha256sums output/kipfel-verification.json output/kipfel-source-commit.txt output/r6-source-commit.txt output/UPDATE.md --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Kipfel CR8809 B $GITHUB_RUN_ID" --notes-file KIPFEL-RELEASE.md --latest
+          echo "Firmware https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kipfel-fast-firmware
+          path: output/
+          retention-days: 30
