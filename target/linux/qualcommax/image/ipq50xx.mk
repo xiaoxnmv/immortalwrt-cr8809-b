@@ -653,3 +653,6 @@ define Device/zyxel_scr50axe
 		ipq-wifi-zyxel_scr50axe
 endef
 TARGET_DEVICES += zyxel_scr50axe
+
+# This custom ImageBuilder only ships the tested CR8809-B profile.
+TARGET_DEVICES := xiaomi_cr881x_nss
