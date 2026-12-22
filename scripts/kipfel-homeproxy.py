@@ -27,12 +27,12 @@ change(init, "start_service() {", """start_service() {
         logger -t homeproxy "Existing kipfel service enabled, skipping startup"
         return 1
     fi
-    if pidof sing-box >/dev/null; then
+    if ps w | grep -q "[s]ing-box run "; then
         logger -t homeproxy "Another sing-box process is running"
         return 1
     fi""")
 change(init, 'procd_open_instance "sing-box-c"',
-       'procd_open_instance "sing-box-c"\n\t\tprocd_set_param env GOMEMLIMIT=16MiB GOMAXPROCS=2')
+       'procd_open_instance "sing-box-c"\n\t\tprocd_set_param env GOMEMLIMIT=24MiB GOMAXPROCS=2')
 cfg = hp / "root/etc/config/homeproxy"
 change(cfg, "option routing_mode 'bypass_mainland_china'", "option routing_mode 'global'")
 change(cfg, "option routing_port 'common'", "option routing_port ''")
