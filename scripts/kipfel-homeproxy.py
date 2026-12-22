@@ -14,6 +14,11 @@ sb = Path("feeds/packages/net/sing-box/Makefile")
 change(sb, "PKG_VERSION:=1.14.3\n", "PKG_VERSION:=1.14.10\n")
 change(sb, "9a8e3712a5f611ad95f1d16874bbdcdffbd3b8eed16dae2d71ce7042a33c3386",
        "c7c296e8fd4dea034a05faf1e6b745bf7fb3575558fdf8c76924e9113a8b7056")
+# Remove the unused full variant's conditional Chromium dependency too.
+change(sb, " +SING_BOX_BUILD_NAIVE_OUTBOUND:libcronet", "")
+change(sb, " +SING_BOX_TINY_BUILD_NAIVE_OUTBOUND:libcronet", "")
+change(sb, "config SING_BOX_BUILD_NAIVE_OUTBOUND\n  def_bool y",
+       "config SING_BOX_BUILD_NAIVE_OUTBOUND\n  def_bool n")
 change(hp / "Makefile", "+sing-box ", "+sing-box-tiny ")
 init = hp / "root/etc/init.d/homeproxy"
 change(init, "start_service() {", """start_service() {
