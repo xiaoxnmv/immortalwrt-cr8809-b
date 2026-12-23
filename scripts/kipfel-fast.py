@@ -27,7 +27,7 @@ def main():
             # Bundled host tools may refer to standard runner executables.
             if member.issym() and member.linkname.startswith(('/usr/bin/', '/bin/')):
                 tool = Path(member.linkname)
-                if tool.name != Path(member.name).name or not tool.is_file():
+                if '/staging_dir/host/bin/' not in member.name or not tool.is_file():
                     raise ValueError('Unexpected host tool link '+member.name)
                 # Create this reviewed link after normal archive extraction.
                 links.append((member.name, member.linkname))
