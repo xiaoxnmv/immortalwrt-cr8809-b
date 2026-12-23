@@ -75,6 +75,13 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     names = ' '.join(meta['packages'])
+    # The ImageBuilder recursively invokes make without all command overrides.
+    # Remove its fallback defaults using the supported PACKAGES interface.
+    defaults = subprocess.check_output(['make', 'info'], cwd=builder, text=True)
+    import re
+    listed = re.findall(r'(?:Default Packages:|Packages:) ([^\n]+)', defaults)
+    extras = {p for line in listed for p in line.split() if not p.startswith('-')}
+    names += ' ' + ' '.join('-'+p for p in sorted(extras-set(meta['packages'])))
     started = time.monotonic()
     subprocess.run(['make', 'image', 'PROFILE='+meta['profile'], 'PACKAGES='+names, 'BUILD_PACKAGES='+names,
                     'FILES='+str(overlay), 'BIN_DIR='+str(output)], cwd=builder, check=True)
