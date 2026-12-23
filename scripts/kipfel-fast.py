@@ -24,6 +24,11 @@ def main():
     process = subprocess.Popen(['zstd', '-dc', str(args.bundle/meta['builder'])], stdout=subprocess.PIPE)
     with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
         def filter_member(member, destination):
+            # The original builder records two source-tree helper paths.
+            helpers = {'xxd': 'xxdi.pl', 'ldconfig': 'noop.sh'}
+            name = Path(member.name).name
+            if member.issym() and name in helpers and member.linkname.endswith('/scripts/'+helpers[name]):
+                member = member.replace(linkname='../../../scripts/'+helpers[name])
             # Bundled host tools may refer to standard runner executables.
             if member.issym() and member.linkname.startswith(('/usr/bin/', '/bin/')):
                 tool = Path(member.linkname)
