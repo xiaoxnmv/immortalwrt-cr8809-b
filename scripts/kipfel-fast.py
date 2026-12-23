@@ -23,7 +23,23 @@ def main():
     # Python 3.12's data filter rejects unsafe archive paths and escaping links.
     process = subprocess.Popen(['zstd', '-dc', str(args.bundle/meta['builder'])], stdout=subprocess.PIPE)
     with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
-        archive.extractall(args.work, filter='data')
+        def filter_member(member, destination):
+            # Bundled host tools may refer to standard runner executables.
+            if member.issym() and member.linkname.startswith(('/usr/bin/', '/bin/')):
+                tool = Path(member.linkname)
+                if tool.name != Path(member.name).name or not tool.is_file():
+                    raise ValueError('Unexpected host tool link '+member.name)
+                # Create this reviewed link after normal archive extraction.
+                links.append((member.name, member.linkname))
+                return None
+            return tarfile.data_filter(member, destination)
+        links = []
+        archive.extractall(args.work, filter=filter_member)
+        for name, target in links:
+            link = args.work/name
+            if not link.resolve().is_relative_to(args.work.resolve()):
+                raise ValueError('Host tool path escaped archive')
+            link.symlink_to(target)
     process.stdout.close()
     if process.wait() != 0:
         raise ValueError('ImageBuilder decompression failed')
