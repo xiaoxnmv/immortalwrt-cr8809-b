@@ -76,7 +76,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     names = ' '.join(meta['packages'])
     started = time.monotonic()
-    subprocess.run(['make', 'image', 'PROFILE='+meta['profile'], 'PACKAGES='+names,
+    subprocess.run(['make', 'image', 'PROFILE='+meta['profile'], 'PACKAGES='+names, 'BUILD_PACKAGES='+names,
                     'FILES='+str(overlay), 'BIN_DIR='+str(output)], cwd=builder, check=True)
     print(f'ImageBuilder image generation took {time.monotonic()-started:.1f} seconds')
     subprocess.run(['python3', 'scripts/kipfel-build.py', 'record', '--output',
